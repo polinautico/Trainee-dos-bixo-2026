@@ -162,6 +162,8 @@ LED (Light Emitting Diode) é um diodo que emite luz. Diodos só deixam corrente
            (longa)       (curta)
 ```
 
+![LED perna longa e curta](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/LED%2C_5mm%2C_green_%28en%29.svg/400px-LED%2C_5mm%2C_green_%28en%29.svg.png)
+
 **Identificando os terminais:**
 - Perna **longa** = anodo = positivo → conecta ao VCC (via resistor)
 - Perna **curta** = catodo = negativo → conecta ao GND

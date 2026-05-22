@@ -1,0 +1,600 @@
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonte e idioma ──────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{portuguese}
+
+% ── Layout ──────────────────────────────────────────────────────────────────
+\usepackage[a4paper, top=3cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\setlength{\headheight}{14pt}
+\usepackage{microtype}
+\usepackage{parskip}
+
+% ── Cores ───────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\definecolor{poliblue}{RGB}{0, 70, 140}
+\definecolor{codebg}{RGB}{30, 33, 40}
+\definecolor{codetext}{RGB}{200, 210, 220}
+\definecolor{tipbg}{RGB}{235, 245, 255}
+\definecolor{tipborder}{RGB}{0, 120, 200}
+\definecolor{warnbg}{RGB}{255, 248, 220}
+\definecolor{warnborder}{RGB}{200, 130, 0}
+\definecolor{missionbg}{RGB}{232, 244, 232}
+\definecolor{missionborder}{RGB}{40, 140, 40}
+
+% ── Fontes ──────────────────────────────────────────────────────────────────
+\setmainfont{Arial}
+\setmonofont{Consolas}
+
+% ── Gráficos e tabelas ──────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+
+% ── Código ──────────────────────────────────────────────────────────────────
+\usepackage{listings}
+\usepackage{fancyvrb}
+
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\small\ttfamily\color{codetext},
+    breaklines=true,
+    keepspaces=true,
+    showstringspaces=false,
+    frame=none,
+    xleftmargin=1em,
+    xrightmargin=1em,
+    aboveskip=0.6em,
+    belowskip=0.6em,
+    literate=
+        {á}{{\'{a}}}1 {é}{{\'{e}}}1 {í}{{\'{i}}}1 {ó}{{\'{o}}}1 {ú}{{\'{u}}}1
+        {à}{{\`{a}}}1 {ã}{{\~{a}}}1 {õ}{{\~{o}}}1
+        {ç}{{\c{c}}}1 {ê}{{\^{e}}}1 {â}{{\^{a}}}1 {ô}{{\^{o}}}1
+        {Á}{{\'{A}}}1 {É}{{\'{E}}}1 {Ó}{{\'{O}}}1 {Ú}{{\'{U}}}1
+        {Ã}{{\~{A}}}1 {Ç}{{\c{C}}}1
+}
+
+% ── Hiperlinks ──────────────────────────────────────────────────────────────
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=poliblue,
+    urlcolor=poliblue,
+    pdftitle={Aula 1 - Git e GitHub - Poli Nautico 2026}
+}
+
+% ── Caixas de destaque ──────────────────────────────────────────────────────
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+\newtcolorbox{tipbox}{
+    colback=tipbg, colframe=tipborder,
+    leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+    breakable, enhanced, left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newtcolorbox{warnbox}{
+    colback=warnbg, colframe=warnborder,
+    leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+    breakable, enhanced, left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newtcolorbox{missionbox}{
+    colback=missionbg, colframe=missionborder,
+    leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+    breakable, enhanced, left=6pt, right=6pt, top=4pt, bottom=4pt,
+    title={\textbf{Entregável}},
+    colbacktitle=missionborder, fonttitle=\bfseries\color{white}
+}
+
+% ── Cabeçalho e rodapé ──────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{poliblue}\textbf{Poli Náutico 2026}}
+\fancyhead[R]{\small\color{gray}Aula 1 --- Git e GitHub}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Títulos de seção ────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{poliblue}}{}{0em}{}
+    [\vspace{-0.3em}\color{poliblue}\rule{\linewidth}{1pt}]
+\titleformat{\subsection}{\large\bfseries\color{poliblue!80!black}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing{\section}{0pt}{1.8em}{0.6em}
+\titlespacing{\subsection}{0pt}{1.2em}{0.3em}
+\titlespacing{\subsubsection}{0pt}{0.8em}{0.2em}
+
+% ── Comando inline code ─────────────────────────────────────────────────────
+\newcommand{\code}[1]{\texttt{#1}}
+
+% ════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Capa ────────────────────────────────────────────────────────────────────
+\begin{titlepage}
+\centering
+\vspace*{3.5cm}
+{\color{poliblue}\rule{\textwidth}{3pt}}
+\vspace{0.8cm}
+
+{\fontsize{48}{56}\selectfont\bfseries\color{poliblue} Aula 1}\\[0.4cm]
+{\fontsize{26}{32}\selectfont\bfseries Git e GitHub}\\[0.8cm]
+
+{\color{poliblue}\rule{\textwidth}{3pt}}
+\vspace{2cm}
+
+{\large Trainee Elétrica \& Embarcados}\\[0.4cm]
+{\Large\bfseries Poli Náutico · 2026}
+
+\vfill
+{\small\color{gray}
+Versão impressa para distribuição em aula\\[0.3cm]
+Repositório: \url{https://github.com/polinautico/Trainee-dos-bixo-2026}
+}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Por que você precisa disso?}
+
+Imagine que você e mais 4 pessoas estão desenvolvendo o sistema elétrico do barco. Cada um edita o mesmo arquivo de código. No final do dia, como vocês juntam tudo? Quem vai copiar e colar manualmente? E se dois editarem a mesma linha de forma diferente?
+
+Sem controle de versão, o projeto vira um caos de arquivos como:
+
+\begin{lstlisting}
+codigo_final.cpp
+codigo_final_v2.cpp
+codigo_final_ESSE_AQUI.cpp
+\end{lstlisting}
+
+\textbf{Git resolve isso.} Ele rastreia cada mudança, sabe quem fez o quê e quando, e permite que múltiplas pessoas trabalhem em paralelo sem destruir o trabalho umas das outras.
+
+\textbf{GitHub} é onde o repositório fica hospedado na nuvem --- o ``Google Drive'' do código, mas muito mais poderoso.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Instalação e Configuração}
+
+\subsection{Instalar o Git}
+
+\subsubsection{Windows}
+
+\begin{enumerate}
+\item Acesse \url{https://git-scm.com/download/win} e baixe o instalador (64-bit)
+\item Execute e avance com as opções padrão, \textbf{exceto}:
+\begin{itemize}
+    \item \textit{Choosing the default editor}: selecione \textbf{Visual Studio Code} ou \textbf{Nano}
+    \item \textit{Adjusting your PATH environment}: mantenha \textit{Git from the command line and also from 3rd-party software}
+    \item \textit{Configuring line ending conversions}: selecione \textit{Checkout Windows-style, commit Unix-style}
+\end{itemize}
+\item Finalize a instalação
+\end{enumerate}
+
+Abra o \textbf{Git Bash} e verifique:
+\begin{lstlisting}[language=bash]
+git --version
+\end{lstlisting}
+
+\begin{tipbox}
+\textbf{Git Bash} é um terminal que vem junto com o Git no Windows e entende comandos Unix. Use-o no lugar do PowerShell para todos os comandos Git desta aula.
+\end{tipbox}
+
+\subsubsection{macOS}
+
+\textbf{Opção A --- Xcode Command Line Tools} (mais simples): abra o Terminal e rode \code{git -{}-version}. Se não estiver instalado, o macOS oferece instalar automaticamente. Aceite.
+
+\textbf{Opção B --- Homebrew:}
+\begin{lstlisting}[language=bash]
+brew install git
+\end{lstlisting}
+
+\subsubsection{Linux}
+
+\textbf{Ubuntu / Debian / Linux Mint:}
+\begin{lstlisting}[language=bash]
+sudo apt update && sudo apt install git
+\end{lstlisting}
+
+\textbf{Fedora / RHEL:}
+\begin{lstlisting}[language=bash]
+sudo dnf install git
+\end{lstlisting}
+
+\textbf{Arch Linux / Manjaro:}
+\begin{lstlisting}[language=bash]
+sudo pacman -S git
+\end{lstlisting}
+
+\subsection{Configuração Inicial}
+
+Feito uma vez, vale para todos os repositórios. Use o mesmo email da conta do GitHub:
+
+\begin{lstlisting}[language=bash]
+git config --global user.name "Seu Nome Completo"
+git config --global user.email "seu@email.com"
+\end{lstlisting}
+
+Confirme que salvou:
+\begin{lstlisting}[language=bash]
+git config --global --list
+\end{lstlisting}
+
+\subsection{Criar Conta no GitHub}
+
+\begin{enumerate}
+\item Acesse \url{https://github.com} e clique em \textbf{Sign up}
+\item Preencha email, senha e username
+\item Verifique o email recebido
+\end{enumerate}
+
+\subsection{Autenticação com o GitHub}
+
+O GitHub não aceita mais senha simples para operações Git. Use SSH (recomendado) ou token HTTPS.
+
+\subsubsection{Opção A --- SSH (recomendada)}
+
+SSH usa um par de chaves: a chave privada fica na sua máquina, a pública vai para o GitHub. Após configurar, nunca mais precisa digitar senha.
+
+\textbf{1. Gerar o par de chaves:}
+\begin{lstlisting}[language=bash]
+ssh-keygen -t ed25519 -C "seu@email.com"
+\end{lstlisting}
+
+Pressione \textbf{Enter} para aceitar o caminho padrão. Pode deixar a passphrase em branco.
+
+\textbf{2. Copiar a chave pública:}
+\begin{lstlisting}[language=bash]
+# Windows (Git Bash) e Linux:
+cat ~/.ssh/id_ed25519.pub
+
+# macOS:
+pbcopy < ~/.ssh/id_ed25519.pub
+\end{lstlisting}
+
+Copie toda a saída --- começa com \code{ssh-ed25519} e termina com seu email.
+
+\textbf{3. Adicionar ao GitHub:}
+\begin{enumerate}
+\item Acesse \url{https://github.com/settings/keys}
+\item Clique em \textbf{New SSH key}
+\item Dê um nome (ex: \textit{notebook-pessoal}), cole a chave e clique em \textbf{Add SSH key}
+\end{enumerate}
+
+\textbf{4. Testar a conexão:}
+\begin{lstlisting}[language=bash]
+ssh -T git@github.com
+\end{lstlisting}
+
+Resposta esperada:
+\begin{lstlisting}
+Hi seu-usuario! You've successfully authenticated...
+\end{lstlisting}
+
+\subsubsection{Opção B --- HTTPS com Token}
+
+\begin{enumerate}
+\item Acesse \url{https://github.com/settings/tokens}
+\item Clique em \textbf{Generate new token (classic)}
+\item Nome: \textit{trainee-2026}, expiração: \textbf{90 days}, escopo: \textbf{repo}
+\item Clique em \textbf{Generate token} e \textbf{copie o token agora} --- ele não aparece novamente
+\end{enumerate}
+
+\begin{warnbox}
+Ao clonar ou fazer push, use o \textbf{token} como senha --- não sua senha do GitHub.
+\end{warnbox}
+
+\subsection{Instalar o VS Code}
+
+Necessário para as próximas aulas (PlatformIO, edição de código).
+
+\begin{itemize}
+\item \textbf{Windows / macOS:} \url{https://code.visualstudio.com/}
+\item \textbf{Linux (Ubuntu):} \code{sudo snap install code -{}-classic}
+\end{itemize}
+
+\subsection{Verificação Final}
+
+\begin{lstlisting}[language=bash]
+git --version
+git config --global user.name
+git config --global user.email
+ssh -T git@github.com
+\end{lstlisting}
+
+Se todos retornarem valores corretos, está pronto para continuar.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Conceitos Fundamentais}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Conceito} & \textbf{O que é} \\
+\midrule
+\textbf{Repositório} & A pasta do projeto inteiro, com todo o histórico de mudanças \\
+\textbf{Commit}      & Um ``salvo'' com mensagem descrevendo o que mudou \\
+\textbf{Branch}      & Linha paralela de desenvolvimento --- sua cópia isolada \\
+\textbf{Merge}       & Juntar uma branch de volta à principal \\
+\textbf{Pull Request}& Pedido formal para juntar sua branch, com revisão da equipe \\
+\textbf{Clone}       & Baixar o repositório remoto para sua máquina \\
+\textbf{Push}        & Enviar seus commits locais para o GitHub \\
+\textbf{Pull}        & Baixar atualizações do GitHub para sua máquina \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{A História do Git}
+
+O kernel Linux é um dos maiores projetos colaborativos da história. Em 2002, a comunidade adotou o \textbf{BitKeeper} --- um sistema proprietário de controle de versão. Em 2005, a licença gratuita foi revogada.
+
+Linus Torvalds, criador do Linux, ficou sem ferramenta e decidiu criar a própria com requisitos claros: velocidade, operações locais (sem rede), suporte a desenvolvimento massivamente paralelo, e totalmente distribuído. Em \textbf{7 dias} tinha um protótipo. Em \textbf{2 semanas}, o Git já gerenciava o kernel Linux.
+
+\begin{tipbox}
+\textit{``I'm an egotistical bastard, and I name all my projects after myself. First Linux, now Git.''} --- Linus Torvalds\\[0.3em]
+``Git'' é gíria britânica para ``pessoa desagradável''. Escolhido de propósito.
+\end{tipbox}
+
+Hoje o Git tem \textbf{mais de 94\% do mercado} de controle de versão. O kernel Linux tem mais de 30 anos de histórico, 1 milhão de commits e contribuições de 20.000 desenvolvedores --- gerenciado inteiramente pelo Git.
+
+\subsection{Os Três Estados}
+
+Este é o conceito mais importante. Todo arquivo vive em um de três estados:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{imgs/areas.png}
+\caption{Os três estados do Git: Working Directory, Staging Area e Repository}
+\end{figure}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+\toprule
+\textbf{Estado} & \textbf{Onde fica} & \textbf{O que significa} \\
+\midrule
+Working Directory & Pasta do projeto & Arquivo modificado, não rastreado \\
+Staging Area      & Memória do Git   & Marcado para entrar no próximo commit \\
+Repository        & Pasta \code{.git} & Commit salvo permanentemente \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+O fluxo é sempre: \textbf{editar arquivo} $\rightarrow$ \code{git add} $\rightarrow$ \code{git commit}
+
+\code{git add} não salva nada permanentemente --- apenas marca o que vai entrar no próximo commit. Isso permite escolher exatamente o que entra em cada commit.
+
+\subsection{Commits são Snapshots, não Diffs}
+
+Sistemas antigos (SVN, CVS) guardam apenas \textit{diferenças} entre versões. O Git é diferente: cada commit é uma \textbf{foto completa} de todos os arquivos naquele momento.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{imgs/snapshots.png}
+\caption{Git armazena snapshots completos, não diffs incrementais}
+\end{figure}
+
+Se um arquivo não mudou, o Git não armazena de novo --- guarda um ponteiro para a versão anterior. Isso torna o Git extremamente rápido para navegar no histórico.
+
+\subsection{Branches são Ponteiros Leves}
+
+No SVN, criar uma branch copiava todos os arquivos --- lento e caro. No Git, uma branch é simplesmente um \textbf{ponteiro} para um commit. Criar uma branch cria um arquivo de texto com 40 caracteres. É instantâneo.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{imgs/branch-and-history.png}
+\caption{Branch como ponteiro leve para um commit}
+\end{figure}
+
+\subsubsection{HEAD --- onde você está agora}
+
+\code{HEAD} é um ponteiro especial que indica qual branch você está usando no momento:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{imgs/head-to-master.png}
+\caption{HEAD apontando para a branch atual}
+\end{figure}
+
+Ao rodar \code{git checkout -b minha-branch}, o Git cria um novo ponteiro no commit atual e move o HEAD para ele. Novos commits avançam a nova branch; a \code{main} fica onde estava.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{imgs/head-to-testing.png}
+\caption{HEAD movido para a nova branch após \texttt{git checkout -b}}
+\end{figure}
+
+\subsection{Merge --- juntando branches}
+
+Quando o trabalho está pronto, você junta a branch de volta à \code{main}. O Git cria um \textbf{commit de merge} com dois pais:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{imgs/basic-merging-2.png}
+\caption{Commit de merge unindo o histórico de duas branches}
+\end{figure}
+
+\subsubsection{Conflitos}
+
+Ocorrem quando duas pessoas editam \textbf{a mesma linha} do mesmo arquivo em branches diferentes. O Git para e pede que você decida:
+
+\begin{lstlisting}
+<<<<<<< HEAD (sua branch)
+tensao = analogRead(A0) * 5.0 / 1023.0;
+=======
+tensao = analogRead(A0) * 3.3 / 1023.0;
+>>>>>>> main
+\end{lstlisting}
+
+Edite manualmente, escolha qual versão manter e finalize o merge. Conflitos são normais em trabalho colaborativo --- não entre em pânico.
+
+\subsection{Remote --- o repositório no GitHub}
+
+Repositório local e GitHub são \textbf{cópias independentes}. Sincronizam apenas quando você pede:
+
+\begin{Verbatim}[fontsize=\small]
+Repositório local          Repositório remoto (GitHub)
+┌─────────────────┐        ┌─────────────────────────┐
+│  working dir    │        │  origin/main            │
+│  staging area   │◄──────►│  origin/seu-nome        │
+│  .git/          │  push  │  origin/outra-branch    │
+└─────────────────┘  pull  └─────────────────────────┘
+\end{Verbatim}
+
+\code{origin} é apenas o apelido padrão para o repositório remoto.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Fluxo de Trabalho}
+
+\begin{warnbox}
+\textbf{Nunca trabalhe direto na branch \texttt{main}.} A \code{main} é a versão estável. Mexer nela diretamente causa conflitos e pode quebrar o trabalho de todos.
+\end{warnbox}
+
+O fluxo correto:
+
+\begin{Verbatim}[fontsize=\small]
+main ─────────────────────────────────────► main (estável)
+        │                          │
+        └── seu-nome ── commits ── PR ──┘
+\end{Verbatim}
+
+\subsection{Clonar o Repositório}
+
+\begin{lstlisting}[language=bash]
+git clone https://github.com/polinautico/Trainee-dos-bixo-2026.git
+cd Trainee-dos-bixo-2026
+\end{lstlisting}
+
+\subsection{Criar sua Branch}
+
+\begin{lstlisting}[language=bash]
+git branch               # ver branches (* = branch atual)
+git checkout -b seu-nome # criar e entrar na sua branch
+git branch               # confirmar que mudou
+\end{lstlisting}
+
+Use seu nome real em letras minúsculas sem espaços. Exemplo: \code{joao-silva}.
+
+\subsection{Criar seus Arquivos}
+
+Dentro da pasta \code{Aula1/}, crie uma pasta com seu nome:
+
+\begin{Verbatim}[fontsize=\small]
+Aula1/
+└── joao-silva/
+    └── apresentacao.md
+\end{Verbatim}
+
+Copie \code{Aula1/template-apresentacao.md} para \code{Aula1/seu-nome/apresentacao.md} e preencha.
+
+\subsection{Verificar, Adicionar e Commitar}
+
+\begin{lstlisting}[language=bash]
+git status                               # arquivos em vermelho = nao rastreados
+git add Aula1/seu-nome/apresentacao.md   # adicionar ao staging
+git status                               # agora aparece em verde
+git commit -m "[Aula 1] Apresentacao - Seu Nome"
+\end{lstlisting}
+
+\begin{tipbox}
+\textbf{Mensagens de commit descritivas.} ``update'' é inútil. ``[Aula 1] Apresentação - João Silva'' é útil. Você vai agradecer daqui a 6 meses.
+\end{tipbox}
+
+\subsection{Enviar para o GitHub}
+
+\begin{lstlisting}[language=bash]
+git push origin seu-nome
+\end{lstlisting}
+
+Na primeira vez, o Git pode pedir autenticação.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Abrindo o Pull Request}
+
+\begin{enumerate}
+\item Acesse \url{https://github.com/polinautico/Trainee-dos-bixo-2026}
+\item Você verá um banner amarelo: sua branch foi enviada recentemente\\
+      Clique em \textbf{``Compare \& pull request''}
+\item Preencha:
+\begin{itemize}
+    \item \textbf{Título:} \code{[Aula 1] Apresentação - Seu Nome}
+    \item \textbf{Descrição:} escreva 2--3 linhas sobre você
+\end{itemize}
+\item Clique em \textbf{``Create pull request''}
+\end{enumerate}
+
+Um membro da equipe vai revisar e fazer o merge.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Mantendo sua Branch Atualizada}
+
+Enquanto você trabalha, outros membros fazem merges na \code{main}. Para trazer essas atualizações:
+
+\begin{lstlisting}[language=bash]
+git checkout main
+git pull origin main
+git checkout seu-nome
+git merge main
+\end{lstlisting}
+
+Faça isso regularmente para evitar conflitos grandes.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Referência Rápida}
+
+\begin{lstlisting}[language=bash]
+git status                       # ver estado atual
+git branch                       # listar branches
+git checkout -b nome-da-branch   # criar e entrar em nova branch
+git checkout nome-da-branch      # mudar para branch existente
+git add arquivo                  # adicionar ao staging
+git add .                        # adicionar tudo ao staging
+git commit -m "mensagem"         # criar commit
+git push origin nome-da-branch   # enviar para o GitHub
+git pull origin main             # baixar atualizações da main
+git log --oneline                # ver histórico resumido
+git diff                         # ver mudanças desde o último commit
+\end{lstlisting}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Boas Práticas da Equipe}
+
+\begin{itemize}
+\item \textbf{Uma feature por branch} --- não misture coisas diferentes no mesmo PR
+\item \textbf{Commits pequenos e frequentes} --- melhor que um commit gigante no final
+\item \textbf{Mensagens descritivas} --- escreva para quem vai ler daqui a 6 meses
+\item \textbf{Nunca force push na main} --- se precisar, converse com a equipe antes
+\item \textbf{Revise PRs dos colegas} --- code review é onde mais se aprende
+\item \textbf{Sua pasta, sua responsabilidade} --- trabalhe dentro de \code{Aula1/seu-nome/}
+\end{itemize}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Missão da Aula 1}
+
+\begin{enumerate}
+\item Instalar o Git e configurar nome e email (\code{git config -{}-global})
+\item Criar conta no GitHub (\url{https://github.com})
+\item Configurar autenticação SSH (seção 2.4)
+\item Clonar o repositório:
+\begin{lstlisting}[language=bash]
+git clone https://github.com/polinautico/Trainee-dos-bixo-2026.git
+\end{lstlisting}
+\item Criar branch: \code{git checkout -b seu-nome}
+\item Criar pasta \code{Aula1/seu-nome/} e copiar o template para \code{apresentacao.md}
+\item Preencher o template com suas informações
+\item Adicionar: \code{git add Aula1/seu-nome/apresentacao.md}
+\item Commitar: \code{git commit -m "[Aula 1] Apresentacao - Seu Nome"}
+\item Enviar: \code{git push origin seu-nome}
+\item Abrir PR no GitHub com título \code{[Aula 1] Apresentação - Seu Nome}
+\end{enumerate}
+
+\begin{missionbox}
+Pull Request aberto no GitHub com seu arquivo \code{apresentacao.md} na sua branch, aguardando review de um membro da equipe.
+\end{missionbox}
+
+\end{document}

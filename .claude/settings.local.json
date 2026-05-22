@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rtk curl *)",
+      "Bash(rtk ls *)",
+      "Bash(xelatex -interaction=nonstopmode aula1.tex)"
+    ]
+  }
+}
